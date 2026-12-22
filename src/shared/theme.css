@@ -1,0 +1,104 @@
+/* ---------------------------------------------------------------------------
+   Role-based token system. Nothing outside this file references a raw hex.
+   Tokens are stored as "R G B" triplets so alpha composites work via
+   rgb(var(--accent-rgb) / 0.2). Dark is the default (:root); [data-theme=light]
+   swaps the ramp. One accent (marigold amber); warm neutrals (R > G > B).
+--------------------------------------------------------------------------- */
+:root,
+:root[data-theme="dark"] {
+  --bg-rgb: 19 18 16;
+  --panel-rgb: 26 24 21;
+  --surface-rgb: 30 27 23;
+  --surface2-rgb: 40 36 30;
+  --ink-rgb: 236 230 217;
+  --muted-rgb: 163 155 139;
+  --faint-rgb: 116 108 95;
+  --line-rgb: 45 41 35;
+  --linestrong-rgb: 61 55 47;
+  --accent-rgb: 233 162 59;
+  --accentink-rgb: 24 18 10;
+  --danger-rgb: 229 103 74;
+
+  --overlay: rgba(8, 7, 5, 0.62);
+  --grid: rgba(255, 255, 255, 0.02);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg-rgb: 244 240 231;
+  --panel-rgb: 251 248 241;
+  --surface-rgb: 255 253 247;
+  --surface2-rgb: 240 234 223;
+  --ink-rgb: 28 26 21;
+  --muted-rgb: 107 101 88;
+  --faint-rgb: 150 143 128;
+  --line-rgb: 227 220 205;
+  --linestrong-rgb: 210 201 182;
+  --accent-rgb: 181 106 22;
+  --accentink-rgb: 255 253 247;
+  --danger-rgb: 178 58 34;
+
+  --overlay: rgba(28, 26, 21, 0.34);
+  --grid: rgba(20, 18, 12, 0.035);
+  color-scheme: light;
+}
+
+/* Convenience solid colors + shared scalars ------------------------------- */
+:root {
+  --bg: rgb(var(--bg-rgb));
+  --panel: rgb(var(--panel-rgb));
+  --surface: rgb(var(--surface-rgb));
+  --surface2: rgb(var(--surface2-rgb));
+  --ink: rgb(var(--ink-rgb));
+  --muted: rgb(var(--muted-rgb));
+  --faint: rgb(var(--faint-rgb));
+  --line: rgb(var(--line-rgb));
+  --linestrong: rgb(var(--linestrong-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --accentink: rgb(var(--accentink-rgb));
+  --danger: rgb(var(--danger-rgb));
+  --focus-ring: rgb(var(--accent-rgb) / 0.2);
+  --radius: 10px;
+
+  /* Legacy aliases → new tokens, so component CSS stays terse. */
+  --bg-elev: var(--surface);
+  --bg-elev-2: var(--surface2);
+  --border: var(--line);
+  --text: var(--ink);
+  --text-dim: var(--muted);
+  --text-faint: var(--faint);
+  --accent-dim: rgb(var(--accent-rgb) / 0.15);
+  --good: var(--accent);
+  --good-dim: rgb(var(--accent-rgb) / 0.18);
+  --bad: var(--danger);
+  --bad-dim: rgb(var(--danger-rgb) / 0.22);
+  --skip: rgb(var(--faint-rgb) / 0.5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.28);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}

@@ -1,0 +1,187 @@
+/* The widget window is transparent so the rounded card/pill can show through. */
+body {
+  background: transparent;
+}
+
+/* Locked widget ----------------------------------------------------------- */
+.widget {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.w-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev-2);
+}
+.w-title {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.w-date {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.w-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 10px;
+}
+.w-body::-webkit-scrollbar {
+  width: 8px;
+}
+.w-body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.w-group {
+  margin: 4px 0 8px;
+}
+.w-group-title {
+  margin: 6px 2px 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.w-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 2px;
+}
+.w-label {
+  color: var(--text);
+  font-size: 12px;
+}
+.goal-hit {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.w-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.tog {
+  border: 0;
+  background: transparent;
+  color: var(--text-faint);
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tog-yes.on {
+  background: var(--good-dim);
+  color: var(--good);
+}
+.tog-no.on {
+  background: var(--bad-dim);
+  color: var(--bad);
+}
+
+.w-num {
+  width: 62px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  padding: 3px 6px;
+  font-size: 12px;
+  text-align: right;
+}
+.w-num.filled {
+  border-color: var(--accent-dim);
+}
+.w-num:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.w-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev-2);
+}
+.submit {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  background: var(--accent);
+  color: var(--accentink);
+}
+.submit:disabled {
+  background: var(--bg);
+  color: var(--text-faint);
+  border: 1px solid var(--border);
+  cursor: not-allowed;
+}
+.skip-dot {
+  border: 0;
+  background: transparent;
+  color: var(--text-faint);
+  font-size: 18px;
+  line-height: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.skip-dot:hover {
+  opacity: 1;
+}
+
+.w-skip-confirm {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+  width: 100%;
+}
+.mini {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accentink);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.mini.ghost {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text-dim);
+}
+
+/* Count of answers carried over from the panel's live check-offs. */
+.w-prefill {
+  color: var(--accent);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
